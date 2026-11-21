@@ -23,8 +23,8 @@ Do not enable shared response caching for `/api/*`, `/dashboard/*`, `/login`, or
 | `TOKEN_ENCRYPTION_KEY` | AES-256-GCM key for OAuth token fields | Yes |
 | `BOT_API_KEY_ID` | HMAC key identifier | No |
 | `BOT_API_SECRET` | HMAC secret shared with Rust adapter | Yes |
-| `SENTRY_DSN` | Optional server error reporting | Treat as configuration |
-| `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` | Optional OTLP trace receiver | Usually internal |
+
+The Worker reads no tracing configuration: Workers Logs in the Cloudflare dashboard (or `npx wrangler tail`) is the observability path there. `/api/health` reports `database: "unconfigured"` with HTTP 503 until a Hyperdrive binding or `DATABASE_URL` is set.
 
 The Rust process uses `CONTROL_PLANE_URL` (the web origin), `CONTROL_PLANE_KEY_ID` (the matching `BOT_API_KEY_ID`), and `CONTROL_PLANE_SECRET` (the matching `BOT_API_SECRET`) in addition to its existing `DISCORD_TOKEN`. The adapter is disabled when `CONTROL_PLANE_URL` is absent. See [the Rust adapter setup](rust-adapter.md).
 

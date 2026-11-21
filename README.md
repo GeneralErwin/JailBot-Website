@@ -102,6 +102,6 @@ Cloudflare Workers Builds runs a build command and then a deploy command, and th
 
 `--keep-vars` preserves variables and secrets set in the dashboard instead of replacing them on each deploy. Workers Builds supplies its own API token, so no `CLOUDFLARE_API_TOKEN` build variable is needed there. If `wrangler` reports that several accounts are available, add `CLOUDFLARE_ACCOUNT_ID` as a build variable. Runtime values such as `APP_URL`, `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, `TOKEN_ENCRYPTION_KEY`, `BOT_API_KEY_ID`, `BOT_API_SECRET` and the optional `DATABASE_URL` belong in **Settings → Variables and Secrets**, not in build variables. Apply the PostgreSQL migration before the first request that touches the dashboard.
 
-Configure `SENTRY_DSN` and `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` when those services are available. `/api/health` checks PostgreSQL and recent bot heartbeat state. Docker Compose remains available for local development and the Dockerfile for explicit self-hosting.
+`/api/health` checks PostgreSQL and recent bot heartbeat state. Docker Compose remains available for local development and the Dockerfile for explicit self-hosting.
 
 Before release, follow [the security review checklist](docs/security-review.md), configure managed database backups, and test the restore procedure.

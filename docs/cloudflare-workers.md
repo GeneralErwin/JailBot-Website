@@ -31,8 +31,6 @@ Set Worker variables in Cloudflare under **Workers & Pages → jailbot-website �
 | `DISCORD_CLIENT_ID` | Discord application ID |
 | `BOT_API_KEY_ID` | Public machine key identifier, also used by the bot |
 | `DATABASE_URL` | Optional direct database fallback; omit when using Hyperdrive |
-| `SENTRY_DSN` | Optional |
-| `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` | Optional |
 
 Add these as encrypted Worker secrets:
 
@@ -41,6 +39,10 @@ Add these as encrypted Worker secrets:
 - `BOT_API_SECRET` — separate base64-encoded random secret of at least 32 bytes; share this exact value with the Rust bot as `CONTROL_PLANE_SECRET`
 
 Register the exact Discord OAuth redirect URI `https://your-domain.example/api/auth/callback`. Keep OAuth secrets and database credentials out of source control and browser-visible variables.
+
+## Observability
+
+The Worker ships no Node OpenTelemetry or Sentry SDK: those SDKs cannot run in workerd, and a Next.js instrumentation hook that dynamically imported them produced chunks the OpenNext bundler did not emit, which broke every route at runtime. Use **Workers Logs** instead (already enabled in `wrangler.jsonc` via `observability.enabled`), or run `npx wrangler tail` for a live stream. `SENTRY_DSN` and `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` are ignored by the Worker; the self-hosted Docker path has no tracing hook either.
 
 ## Deploy
 
