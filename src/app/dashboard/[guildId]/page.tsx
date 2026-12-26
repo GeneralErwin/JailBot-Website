@@ -21,8 +21,7 @@ export default async function GuildDashboard({ params }: { params: Promise<{ gui
   try { managedGuild = (await getManagedGuilds(user.id)).find((guild) => guild.id === guildId); }
   catch { return <Unavailable title="Discord could not verify this session" body="Reconnect your Discord account, then return to this server." />; }
   if (!managedGuild) notFound();
-  if (!managedGuild.botInstalled && managedGuild.botStatusKnown) return <Unavailable title="Jailbot is not installed here" body="Add the bot to this server to unlock its server-specific configuration." guildId={guildId} />;
-  if (!managedGuild.botInstalled) return <Unavailable title="Waiting for the bot handshake" body="The bot installation status is unknown until the Rust service publishes its signed guild inventory." />;
+  if (!managedGuild.botInstalled) return <Unavailable title="Jailbot is not connected here yet" body="Add or reconnect the bot to this server. Once it joins and publishes its first signed inventory, server-wide settings will become available." guildId={guildId} />;
 
   const db = getDb();
   const [inventory] = await db.select().from(botGuilds).where(eq(botGuilds.guildId, guildId)).limit(1);

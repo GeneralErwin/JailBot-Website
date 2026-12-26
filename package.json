@@ -55,5 +55,9 @@
     "workerd@1.20261104.1": true,
     "workerd@1.20261110.1": true,
     "protobufjs@7.6.6": true
+  },
+  "overrides": {
+    "esbuild": "^0.28.2",
+    "terser": "^5.51.4"
   }
 }

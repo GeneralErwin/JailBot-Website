@@ -61,7 +61,7 @@ See [docs/bot-api.md](docs/bot-api.md) for the request contract and [docs/operat
 
 ## Bot adapter status
 
-The matching Rust adapter is implemented in the sibling `Rust Dev Files` project at `G:\Projects\Rust Dev Files`. It keeps the bot's SQLite database authoritative for runtime behavior, publishes signed inventory and heartbeats, polls website revisions, and sends existing bot-command changes through a durable SQLite outbox. The website never accesses the bot database. The adapter stays disabled until its three `CONTROL_PLANE_*` variables are set; the dashboard reports saves as pending until the bot acknowledges them.
+The matching Rust adapter lives in [`GeneralErwin/Discord-Jailbot`](https://github.com/GeneralErwin/Discord-Jailbot), in `src/services/website_sync.rs`, and is started by the gateway in `src/discord.rs`. It keeps the bot's SQLite database authoritative for runtime behavior, publishes signed inventory and heartbeats, polls website revisions, and sends existing bot-command changes through a durable SQLite outbox. The website never accesses the bot database. The adapter stays disabled until its three `CONTROL_PLANE_*` variables are set; the dashboard reports saves as pending until the bot acknowledges them.
 
 Configure and deploy both sides using [docs/rust-adapter.md](docs/rust-adapter.md), then follow [docs/bot-api.md](docs/bot-api.md) for the signed API contract. Cargo compilation has been checked; live synchronization still requires the production URL, HMAC secret, PostgreSQL database, and Discord credentials.
 
