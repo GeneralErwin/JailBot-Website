@@ -21,7 +21,9 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - name: Resolve patched dependency versions
+      - name: Apply non-breaking security updates to the lockfile
+        run: npm audit fix --package-lock-only --ignore-scripts
+      - name: Apply safe dependency overrides
         run: npm install --package-lock-only --ignore-scripts
       - name: Verify dependency security
         run: npm audit --audit-level=moderate
